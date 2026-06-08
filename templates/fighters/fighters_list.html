@@ -1,0 +1,23 @@
+<H1>Бойцы МК</H1>
+
+<ul>
+    {% for i in fighters %}
+        <li>
+            <H2> Имя: {{ i.title }}</H2>
+            <img src="{{ i.photo.url}}" alt="{{ i.title }}" width="200" height="200">
+            <p> Время создания поста: {{ i.created_at }}</p>
+            <br>
+            <a href="{% url 'fgt_id' i.id %}">Подробнее</a>
+        </li>
+    {% endfor %}
+</ul>
+
+<h2>Факты о МК</h2>
+<ol>
+    {% for i in facts %}
+        <li>
+            <p>{{ i.fact }}</p>
+            <P>{{ i.created_at }}</P>
+        </li>
+        {% endfor %}
+</ol>
